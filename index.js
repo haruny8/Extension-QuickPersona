@@ -55,6 +55,9 @@ function sortPersonas(userAvatars) {
 async function openQuickPersonaSelector() {
     isOpen = true;
     const userAvatars = sortPersonas(await getUserAvatars(false));
+    if (!isOpen) {
+        return;
+    }
     const quickPersonaList = $('<div id="quickPersonaMenu"><ul class="list-group"></ul></div>');
     for (const userAvatar of userAvatars) {
         const personaName = power_user.personas[userAvatar] || userAvatar;
@@ -85,10 +88,9 @@ async function openQuickPersonaSelector() {
 function closeQuickPersonaSelector() {
     isOpen = false;
     $('#quickPersonaCaret').toggleClass('fa-caret-up fa-caret-down');
-    $('#quickPersonaMenu').fadeOut(animation_duration, () => {
-        $('#quickPersonaMenu').remove();
-    });
-    popper.destroy();
+    $('#quickPersonaMenu').stop(true, true).remove();
+    popper?.destroy();
+    popper = null;
 }
 
 function changeQuickPersona() {
